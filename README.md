@@ -54,6 +54,7 @@ Zeiten 자료의 `[ ]`는 사진 반사로 가려진 글자를 문맥으로 채�
 | `cellInfo()` | 칸마다 열 PONS 항목 id와 주소 이름 |
 | `RULES` | 「칸 밖의 규칙」에 넣을 항목 |
 | `PONS` | PONS 설명 데이터. `/*DATA-START*/ … /*DATA-END*/` 사이는 손으로 고치지 않습니다 |
+| `KO` | 예문 한국어 해석. `/*KO-START*/ … /*KO-END*/` 사이도 손으로 고치지 않습니다 |
 
 ### PONS 자료 (`data/`)
 
@@ -61,5 +62,6 @@ Zeiten 자료의 `[ ]`는 사진 반사로 가려진 글자를 문맥으로 채�
 |---|---|
 | `pons-de-zeiten-notes.json`, `pons-de-zeiten-extract.md` | PONS 『Auf einen Blick – Zeiten』 정리 |
 | `pons-de-tense-notes.json`, `pons-de-extract.md` | PONS 『Auf einen Blick – Grammatik』 정리 |
+| `ko-examples.json` | 예문 한국어 해석 (PONS에 없고 이 사이트가 덧붙인 것). 키는 화면에 보이는 독일어 문장 그대로 |
 
-JSON을 고친 뒤에는 저장소 맨 위 폴더에서 `python3 tools/build-data.py`를 실행하면 `index.html`의 `PONS` 데이터가 다시 만들어집니다.
+JSON을 고친 뒤에는 저장소 맨 위 폴더에서 `python3 tools/build-data.py`를 실행하면 `index.html`의 `PONS` 데이터와 `KO` 해석이 다시 만들어집니다. 해석이 없는 예문은 해석 줄 없이 그대로 보입니다.

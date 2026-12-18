@@ -53,7 +53,8 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.nw,.lit,.tag,.pons-tag,.site-tag,.copy,.cite span{white-space:nowrap}
 .de{font-family:var(--f-de);font-style:italic}
 
 .flag{display:flex;height:6px}
@@ -90,12 +91,12 @@ h1{font-family:var(--f-head);font-weight:700;font-size:clamp(28px,4.4vw,40px);li
 .grid > *{min-width:0}
 .h{padding:8px 8px 10px;text-align:center}
 .h b{display:block;font-family:var(--f-head);font-size:15px;font-weight:700}
-.h small{display:block;font-family:var(--f-de);font-style:italic;font-size:13px;color:var(--ink-3)}
+.h small{display:block;font-family:var(--f-de);font-style:italic;font-size:13px;color:var(--ink-3);white-space:nowrap}
 .sep{grid-column:1 / 9;height:3px;background:var(--mood);border-radius:2px}
 
 .mood{display:flex;flex-direction:column;justify-content:center;padding:8px 6px 8px 0}
-.mood b{font-family:var(--f-head);font-size:16px;font-weight:700;line-height:1.3}
-.mood small{font-family:var(--f-de);font-style:italic;font-size:13px;color:var(--ink-3);line-height:1.25}
+.mood b{font-family:var(--f-head);font-size:16px;font-weight:700;line-height:1.3;white-space:nowrap}
+.mood small{font-family:var(--f-de);font-style:italic;font-size:13px;color:var(--ink-3);line-height:1.25;white-space:nowrap}
 .voice{display:flex;flex-direction:column;justify-content:center;padding:6px 6px 6px 0;font-size:13px;color:var(--ink-2);line-height:1.3;border-bottom:1px solid var(--rule)}
 .voice small{font-family:var(--f-de);font-style:italic;font-size:11.5px;color:var(--ink-3)}
 
@@ -139,7 +140,7 @@ sup{font-size:.68em;line-height:0;margin-left:1px}
 .nw{white-space:nowrap}
 .c.ring{padding:14px 12px}
 .c.nopass .or{font-size:12px;background:var(--sheet);padding:0 6px}
-.verbs{display:flex;gap:8px;margin:-6px 0 -8px}
+.verbs{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 -8px}
 .verb-btn{appearance:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 16px;border:1.5px solid var(--rule-2);border-radius:10px;background:var(--sheet);color:var(--ink-2);line-height:1.3;text-align:left}
 .verb-btn b{font-size:18px;font-weight:600;color:var(--ink)}
 .verb-btn small{font-size:12px;color:var(--ink-3)}
@@ -159,10 +160,12 @@ sup{font-size:.68em;line-height:0;margin-left:1px}
 .d-form{margin:2px 0 0;font-size:24px;line-height:1.3;font-style:italic}
 .d-form .imp-line{display:inline-flex;margin-right:14px}
 .d-form .who{min-width:0}
+.d-form .d-note{display:block;font-family:var(--f-body);font-style:normal;font-size:13px;color:var(--ink-3);margin-top:2px}
 .d-form .or{font-family:var(--f-body);font-style:normal;font-size:13px;color:var(--ink-3);margin:0 6px}
 .copy{appearance:none;font:inherit;font-size:12.5px;color:var(--ink-2);background:var(--sheet);border:1px solid var(--rule-2);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .topic{margin:0 0 22px}
 .topic > h3{font-family:var(--f-head);font-size:20px;margin:0 0 2px}
+.de .kn{font-family:var(--f-body);font-style:normal;font-size:.8em;color:var(--ink-3)}
 .topic > h3 .de{font-size:17px;color:var(--ink-2);margin-left:6px;font-weight:400}
 .topic > .where{margin:0 0 10px;font-size:13px;color:var(--ink-3)}
 .pons{background:var(--green-soft);border:1.5px solid var(--green);border-radius:10px;padding:12px 16px 14px;margin:0 0 10px}
@@ -170,10 +173,19 @@ sup{font-size:.68em;line-height:0;margin-left:1px}
 .blk{margin-top:10px}
 .blk h4{margin:0 0 4px;font-size:14.5px;font-weight:600;color:var(--green-ink)}
 .blk ul{margin:0;padding-left:1.15em}
-.blk li{margin:2px 0}
+.blk li{margin:6px 0}
+.blk .ex{display:block;margin:3px 0 0;padding-left:10px;border-left:2px solid var(--rule-2);line-height:1.5}
+.blk .ex + .ex{margin-top:4px}
+.blk .ex .gl{font-size:13px;color:var(--ink-3)}
+.blk .exl{display:block;margin:6px 0 0;font-size:13.5px;color:var(--ink-2)}
+.blk .exn{display:block;margin:4px 0 0;font-size:13.5px;color:var(--ink-2)}
 .blk em,.rules em,.notes em{font-family:var(--f-de);font-style:italic;font-size:1.06em}
 .cite{margin:4px 0 0;font-size:11.5px;color:var(--ink-3)}
 details.pons{background:transparent;border-style:dashed}
+.site{background:var(--sheet);border:1.5px solid var(--rule-2);border-radius:10px;padding:12px 16px 14px;margin:0 0 10px}
+.site-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--sheet);background:var(--ink-2);border-radius:4px;padding:1px 7px;margin:0 0 6px}
+.site .blk h4{color:var(--ink)}
+.c .cnote{font-family:var(--f-body);font-style:normal;font-size:11px;color:var(--ink-3);line-height:1.3;margin-top:2px}
 details.pons > summary{cursor:pointer;font-size:13.5px;font-weight:500;color:var(--green-ink);list-style-position:inside}
 details.pons[open] > summary{margin-bottom:2px}
 .rules h2{font-family:var(--f-head);font-size:22px;margin:0}
@@ -184,12 +196,24 @@ details.pons[open] > summary{margin-bottom:2px}
 .verb-btn:focus-visible{outline:2px solid var(--hl-blue);outline-offset:2px}
 
 @media (max-width:720px){
+  .verbs{display:grid;grid-template-columns:1fr 1fr}
+  .c.merge{align-items:flex-start;text-align:left;padding-left:16px}
+  .merge-tag{text-align:left}
+  .verb-btn{padding:8px 12px}
   .hint{display:block}
   .scroll{padding:0 12px 4px 0}
   .grid > .mood{padding-left:10px}
   .grid{grid-template-columns:72px 58px repeat(6,minmax(104px,1fr));min-width:754px}
-  .mood b{font-size:14px}
-  .mood small{font-size:11.5px}
+  .mood b{font-size:13.5px}
+  .mood small{font-size:10.5px}
+  .h{padding:8px 4px 10px}
+  .h small{font-size:12px}
+  .top{display:grid;grid-template-columns:1fr auto;column-gap:12px}
+  .top > div{display:contents}
+  .top .eyebrow{grid-column:1;grid-row:1}
+  .top h1{grid-column:1;grid-row:2}
+  .top .theme{grid-column:2;grid-row:1 / span 2;align-self:start}
+  .top .lede{grid-column:1 / -1;grid-row:3}
   .voice{font-size:12px}
   .c{font-size:14.5px;padding:8px 6px}
   .grid > .mood,.grid > .voice,.grid > .corner{position:sticky;left:0;z-index:3;background:var(--sheet)}
@@ -208,22 +232,24 @@ details.pons[open] > summary{margin-bottom:2px}
     <div>
       <p class="eyebrow">Deutsch · Auf einen Blick</p>
       <h1>시제 · 화법</h1>
-      <p class="lede">가로는 시간(과거 → 미래), 세로는 화법입니다. 화법마다 능동과 수동(동작·상태)으로 나눴습니다. 예시 동사는 <span class="de">fragen</span>(약변화 · 타동사 · <span class="de">haben</span> 지배)과 <span class="de">bleiben</span>(강변화 · 자동사 · <span class="de">sein</span> 지배), 주어는 <span class="de">er</span>입니다.</p>
+      <p class="lede">가로는 시간(과거 → 미래), 세로는 화법입니다. 화법마다 능동과 <span class="nw">수동(동작·상태)으로</span> 나눴습니다. 주어는 모두 <span class="de">er</span>입니다.</p>
     </div>
     <button class="theme" id="theme" type="button">다크 모드</button>
   </header>
 
   <ul class="legend">
-    <li data-only="fragen"><span class="lg-hl lg-blue"></span>원인 → 결과: 능동 완료형 → 짝 시제의 상태수동</li>
-    <li data-only="fragen"><span class="lg-hl lg-red"></span>시제 일치: 능동 = 동작수동</li>
+    <li data-pass><span class="lg-hl lg-blue"></span>원인 → 결과: 능동 완료형 → 짝 시제의 상태수동</li>
+    <li data-pass><span class="lg-hl lg-red"></span>시제 일치: 능동 = 동작수동</li>
     <li><span class="lg-merge"></span>접속법: 과거 쪽은 완료형 하나</li>
     <li><span class="lit">거의 안 씀</span>각주 2</li>
-    <li><span class="lg-circ"></span><span><span class="de">würde</span>의 자리 (정리 예정)</span></li>
+    <li><span class="lg-circ"></span><span><span class="de">würde</span>의 자리: 접속법 Ⅱ 미래 쪽은 <span class="de">würde</span>형뿐</span></li>
   </ul>
 
   <div class="verbs" role="group" aria-label="예시 동사">
     <button class="verb-btn" type="button" data-v="fragen" aria-pressed="true"><b class="de">fragen</b><small><span class="de">haben</span> 지배 · 약변화</small></button>
     <button class="verb-btn" type="button" data-v="bleiben" aria-pressed="false"><b class="de">bleiben</b><small><span class="de">sein</span> 지배 · 강변화</small></button>
+    <button class="verb-btn" type="button" data-v="einladen" aria-pressed="false"><b class="de">einladen</b><small>분리동사 · 강변화</small></button>
+    <button class="verb-btn" type="button" data-v="können" aria-pressed="false"><b class="de">können</b><small>화법조동사 · 이중 원형</small></button>
   </div>
 
   <section class="sheet" aria-label="시제 칸">
@@ -252,7 +278,7 @@ details.pons[open] > summary{margin-bottom:2px}
     <p>수동·동작 = <span class="de">werden</span> 수동 (Vorgangspassiv), 수동·상태 = <span class="de">sein</span> 수동 (Zustandspassiv).</p>
     <p><sup>1</sup> 수동에서 <span class="de">werden</span>의 과거분사는 <s class="de">geworden</s>이 아니라 <b class="de">worden</b>입니다 (<span class="de">er ist gefragt worden</span>). <span class="de">bleiben</span> 같은 자동사는 사람 주어 수동을 만들 수 없습니다.</p>
     <p><sup>2</sup> <span class="lit">거의 안 씀</span> 표시한 형태는 거의 쓰이지 않습니다.</p>
-    <p class="src">능동·수동(동작) 형태와 각주: PONS 『Auf einen Blick – Deutsch Zeiten』 (2016). 초록 설명 상자: 같은 표와 PONS 『Auf einen Blick – Deutsch Grammatik』 (Renate Weber, 2003/2006)을 한국어로 요약한 것. 상자의 블록마다 표의 위치를 적었습니다. 수동·상태 줄, 명령법, 원인 → 결과 · 시제 일치 표시는 이 사이트가 덧붙인 것입니다.</p>
+    <p class="src">능동·수동(동작) 형태와 각주: PONS 『Auf einen Blick – Deutsch Zeiten』 (2016). 초록 설명 상자: 같은 표와 PONS 『Auf einen Blick – Deutsch Grammatik』 (Renate Weber, 2003/2006)을 한국어로 요약한 것. 상자의 블록마다 표의 위치를 적었습니다. 수동·상태 줄, 명령법, 원인 → 결과 · 시제 일치 표시, <span class="de">einladen</span> · <span class="de">können</span>의 형태, 회색 「이 사이트가 덧붙인 정리」 상자는 이 사이트가 덧붙인 것입니다.</p>
   </section>
 
   <section class="rules" aria-labelledby="rules-h">
@@ -303,7 +329,37 @@ const VERBS = {
     IND: [[["er war geblieben"],["er blieb"],["er ist geblieben"],["er bleibt"],["er wird bleiben"],["er wird geblieben sein"]]],
     K1:  [[["er sei geblieben"],["er bleibe"],["er werde bleiben"],["er werde geblieben sein"]]],
     K2:  [[["er wäre geblieben"],["er bliebe","er würde bleiben"],["er würde bleiben"],["er würde geblieben sein"]]],
-    IMP: imp("bleib(e)!","bleibt!","bleiben Sie!")
+    IMP: imp("bleib(e)!","bleibt!","bleiben Sie!"),
+    nopass: '자동사는 사람 주어 수동을 만들 수 없음<sup>1</sup>'
+  },
+  einladen: {
+    IND: [
+      [["er hatte eingeladen"],["er lud ein"],["er hat eingeladen"],["er lädt ein"],["er wird einladen"],["er wird eingeladen haben"]],
+      [["er war eingeladen worden"],["er wurde eingeladen"],["er ist eingeladen worden"],["er wird eingeladen"],["er wird eingeladen werden"],["er wird eingeladen worden sein"]],
+      [["er war eingeladen gewesen"],["er war eingeladen"],["er ist eingeladen gewesen"],["er ist eingeladen"],["er wird eingeladen sein"],["er wird eingeladen gewesen sein"]]
+    ],
+    K1: [
+      [["er habe eingeladen"],["er lade ein"],["er werde einladen"],["er werde eingeladen haben"]],
+      [["er sei eingeladen worden"],["er werde eingeladen"],["er werde eingeladen werden"],["er werde eingeladen worden sein"]],
+      [["er sei eingeladen gewesen"],["er sei eingeladen"],["er werde eingeladen sein"],["er werde eingeladen gewesen sein"]]
+    ],
+    K2: [
+      [["er hätte eingeladen"],["er würde einladen","er lüde ein","※ lüde는 예스러움"],["er würde einladen"],["er würde eingeladen haben"]],
+      [["er wäre eingeladen worden"],["er würde eingeladen"],["er würde eingeladen werden"],["er würde eingeladen worden sein"]],
+      [["er wäre eingeladen gewesen"],["er wäre eingeladen"],["er würde eingeladen sein"],["er würde eingeladen gewesen sein"]]
+    ],
+    IMP: imp("lad(e) ein!","ladet ein!","laden Sie ein!"),
+    also: ["R:praefixe"]
+  },
+  "können": {
+    IND: [[["er hatte fragen können"],["er konnte fragen"],["er hat fragen können"],["er kann fragen"],["er wird fragen können"],["er wird haben fragen können","※ 아주 드묾"]]],
+    K1:  [[["er habe fragen können"],["er könne fragen"],["er werde fragen können"],["er werde haben fragen können","※ 아주 드묾"]]],
+    K2:  [[["er hätte fragen können"],["er könnte fragen","※ würde로 바꾸지 않음"],["er könnte fragen","※ 미래도 könnte"],["er hätte fragen können","※ 미래2도 hätte"]]],
+    IMP: null,
+    nopass: '화법조동사는 수동이 없음 · 본동사를 수동으로: <span class="de">er kann gefragt werden</span>',
+    noimp: '명령법 없음 <span class="or">화법조동사로는 명령법을 만들지 않음</span>',
+    rare: [],
+    also: ["R:modalverben"]
   }
 };
 /* 각주 2 「거의 안 씀」 (PONS 표시 그대로): "화법,줄,칸순서" */
@@ -321,7 +377,10 @@ const el = (cls, html, style) => {
   d.className = cls; if (html != null) d.innerHTML = html; if (style) d.style.cssText = style;
   g.appendChild(d); return d;
 };
-const forms = list => list.map(f => `<span>${f}</span>`).join('<span class="or">또는</span>');
+const forms = list => list.filter(f => !f.startsWith("※")).map(f => `<span>${f}</span>`).join('<span class="or">또는</span>')
+  + list.filter(f => f.startsWith("※")).map(f => `<span class="cnote">${f.slice(1).trim()}</span>`).join("");
+const isRare = (key, i, j) => (VERBS[verb].rare ? new Set(VERBS[verb].rare) : RARE).has(`${key},${i},${j}`);
+const hasPass = () => VERBS[verb].IND.length === 3;
 
 let row, verb;
 const sep = () => { el("sep", "", `grid-row:${row}`); row += 1; };
@@ -340,8 +399,8 @@ function moodBlock(key, name, de, rows, layout, nRows){
       const [w, cls] = layout[j];
       let c = "c" + (cls ? " " + cls : "") + (i === nRows - 1 ? " end" : "");
       let html = cls === "imp" ? f.join("") : cls === "none" ? "" : forms(f);
-      if (RARE.has(`${key},${i},${j}`)) html += '<span class="lit">거의 안 씀<sup>2</sup></span>';
-      if (key === "IND" && verb === "fragen") {
+      if (isRare(key, i, j)) html += '<span class="lit">거의 안 씀<sup>2</sup></span>';
+      if (key === "IND" && hasPass()) {
         if (i === 0 && CAUSE.some(c => c[0] === j)) html += '<span class="tag">원인</span>';
         if (i === 2 && CAUSE.some(c => c[1] === j)) html += '<span class="tag">결과</span>';
       }
@@ -359,7 +418,7 @@ function moodBlock(key, name, de, rows, layout, nRows){
   });
   /* 수동이 없는 동사: 수동 두 줄을 한 칸으로 */
   if (rows.length < nRows) {
-    el("c nopass" + " end", `수동 없음 <span class="or">자동사는 사람 주어 수동을 만들 수 없음<sup>1</sup></span>`,
+    el("c nopass" + " end", `수동 없음 <span class="or">${VERBS[verb].nopass}</span>`,
        `grid-column:3 / 9;grid-row:${row + rows.length} / span ${nRows - rows.length}`);
   }
   row += nRows;
@@ -380,12 +439,19 @@ function render(v){
     bindCell(h, {hash: TENSE_ID[j], ids: [TENSE_ID[j]], where: `직설법 · ${ko}`}, null);
   });
   moodBlock("IND", "직설법", "Indikativ", D.IND, Array(6).fill([1,""]), 3);
-  moodBlock("K1", "접속법 Ⅰ", "Konjunktiv I", D.K1, [[3,"merge"],[1,""],[1,""],[1,""]], 3);
-  moodBlock("K2", "접속법 Ⅱ", "Konjunktiv II", D.K2, [[3,"merge"],[1,""],[1,""],[1,"ring"]], 3);
-  moodBlock("IMP", "명령법", "Imperativ", [[[], D.IMP, []]], [[3,"none"],[1,"imp"],[2,"none"]], 1);
+  moodBlock("K1", "접속법\u00a0Ⅰ", "Konjunktiv\u00a0I", D.K1, [[3,"merge"],[1,""],[1,""],[1,""]], 3);
+  moodBlock("K2", "접속법\u00a0Ⅱ", "Konjunktiv\u00a0II", D.K2, [[3,"merge"],[1,""],[1,""],[1,"ring"]], 3);
+  if (D.IMP) moodBlock("IMP", "명령법", "Imperativ", [[[], D.IMP, []]], [[3,"none"],[1,"imp"],[2,"none"]], 1);
+  else {
+    sep();
+    el("mood", "<b>명령법</b><small>Imperativ</small>", `grid-column:1;grid-row:${row}`);
+    el("voice end", "", `grid-column:2;grid-row:${row}`);
+    el("c nopass end", D.noimp, `grid-column:3 / 9;grid-row:${row}`);
+    row += 1;
+  }
   sep();
   document.querySelectorAll(".verb-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === verb));
-  document.querySelectorAll("[data-only]").forEach(e => e.hidden = e.dataset.only !== verb);
+  document.querySelectorAll("[data-pass]").forEach(e => e.hidden = !hasPass());
   drawMarks();
   if (current) openCell(current, false);
 }
@@ -394,7 +460,7 @@ function render(v){
 function drawMarks(){
   const G = g.getBoundingClientRect();
   svg.setAttribute("viewBox", `0 0 ${G.width} ${G.height}`);
-  if (verb !== "fragen") { svg.innerHTML = ""; return; }
+  if (!hasPass()) { svg.innerHTML = ""; return; }
   const R = e => { const r = e.getBoundingClientRect(); return {l:r.left-G.left, t:r.top-G.top, r:r.right-G.left, b:r.bottom-G.top}; };
   const box = (l, t, r, b, cls) => `<rect class="${cls} fill-${cls}" x="${l}" y="${t}" width="${r-l}" height="${b-t}" rx="7"/>`;
   let out = "";
@@ -423,10 +489,11 @@ const MOOD_KO = {IND:"직설법", K1:"접속법 Ⅰ", K2:"접속법 Ⅱ", IMP:"�
 function cellInfo(key, i, j){
   let ids, col, hash;
   if (key === "IND") { ids = [TENSE_ID[j]]; col = COLS[j][0]; hash = TENSE_ID[j]; }
-  else if (key === "K1") { ids = [["konj1_perfekt","konj1"],["konj1"],["konj1_futur","konj1"],["konj1_futur","konj1"]][j]; col = K_COLS[j]; hash = "k1-" + K_HASH[j]; }
-  else if (key === "K2") { ids = [["konj2_pqp","konj2"],["konj2"],["konj2"],["konj2"]][j]; col = K_COLS[j]; hash = "k2-" + K_HASH[j]; }
+  else if (key === "K1") { ids = [["konj1_perfekt","konj1","S:indirekt"],["konj1","S:indirekt"],["konj1_futur","konj1","S:indirekt"],["konj1_futur","konj1","S:indirekt"]][j]; col = K_COLS[j]; hash = "k1-" + K_HASH[j]; }
+  else if (key === "K2") { ids = [["konj2_pqp","konj2"],["konj2"],["S:wuerde","konj2"],["S:wuerde","konj2_pqp"]][j]; col = K_COLS[j]; hash = "k2-" + K_HASH[j]; }
   else { ids = ["imperativ"]; col = "현재"; hash = "imperativ"; }
   if (VOICE_ID[i]) ids = [VOICE_ID[i], ...ids];
+  if (VERBS[verb].also) ids = [...ids, ...VERBS[verb].also];
   const voice = key === "IMP" ? "" : " · " + VOICES[i][0].replace(/<sup>.*?<\/sup>/g, "").replace(/<[^>]+>/g, "");
   return {hash: hash + VOICE_SUFFIX[i], ids, where: `${MOOD_KO[key]} · ${col}${voice}`};
 }
@@ -443,19 +510,106 @@ function bindCell(node, info, f){
 
 const $ = id => document.getElementById(id);
 const meta = id => PONS.Z.ids.find(x => x.id === id) || PONS.G.ids.find(x => x.id === id) || {ko: id, de: ""};
-const citeLine = (src, p) => `<p class="cite">${PONS[src].cite.replace("{p}", p)}</p>`;
+const citeLine = (src, p) => `<p class="cite">${PONS[src].cite.replace("{p}", `<span>${p}</span>`)}</p>`;
+/* 목록 한 줄을 "설명" + "예문 줄들"로 나눔. 예문 = 대문자로 시작하는 독일어 문장(<em>). 글자는 그대로 두고 줄만 나눔 */
+const SENT = /^<em>[„"A-ZÄÖÜ0-9][^<]*\s[^<]*<\/em>/;
+function topSplit(x, sep){
+  const out = []; let depth = 0, em = 0, start = 0;
+  for (let i = 0; i < x.length; i++){
+    if (x.startsWith("<em>", i)) em++;
+    else if (x.startsWith("</em>", i)) em--;
+    else if (x[i] === "(") depth++;
+    else if (x[i] === ")") depth = Math.max(0, depth - 1);
+    else if (!em && !depth && x.startsWith(sep, i)) { out.push(x.slice(start, i)); start = i + sep.length; i += sep.length - 1; }
+  }
+  out.push(x.slice(start)); return out;
+}
+/* 예문 문장(<em>)과 화살표, 괄호 풀이가 이어진 앞부분 */
+const EXRUN = /^(?:\s*(?:<em>[^<]*<\/em>|→|,|\/|\([^()]*\)))+/;
+const gloss = t => t.replace(/(<\/em>)\s*(\([^()<]*[가-힣][^()<]*\))/g, '$1 <span class="gl">$2</span>');
+const exLine = (ex, head, note) => (head ? `<span class="exl">${head}</span>` : "") + `<span class="ex">${gloss(ex)}${note ? ` <span class="gl">${note}</span>` : ""}</span>`;
+/* 괄호 밖인가 */
+const depthAt = (t, j) => { let d = 0, em = 0; for (let i = 0; i < j; i++){ if (t.startsWith("<em>", i)) em++; else if (t.startsWith("</em>", i)) em--; else if (!em && t[i] === "(") d++; else if (!em && t[i] === ")") d = Math.max(0, d - 1); } return d; };
+function cutSeg(t){
+  for (let j = t.indexOf("<em>"); j !== -1; j = t.indexOf("<em>", j + 1)){
+    if (!SENT.test(t.slice(j)) || depthAt(t, j)) continue;
+    let m = t.slice(j).match(EXRUN)[0], tail = t.slice(j + m.length);
+    if (tail && !/^\s/.test(tail)) continue;          /* 예문 뒤에 조사가 붙으면 나누지 않음 */
+    const arrow = m.match(/\s*→\s*$/);                 /* 끝의 화살표는 뒤 설명과 함께 */
+    if (arrow && tail.trim()) { m = m.slice(0, arrow.index); tail = "→ " + tail.trim(); }
+    return {head: t.slice(0, j).trim(), ex: m.trim(), tail: tail.trim()};
+  }
+  return null;
+}
+/* 한 낱말짜리 독일어(-ern, haben 등)는 중간에서 끊지 않음 */
+const fmtItem = x => fmtItem0(x).replace(/<em>([^<\s]{1,24})<\/em>/g, '<em class="nw">$1</em>');
+const deName = t => (t || "").replace(/\(([^()]*[가-힣][^()]*)\)/g, '<span class="kn">($1)</span>');
+function fmtItem0(x){
+  const parts = topSplit(x, " · ").map(seg => cutSeg(seg.trim()) || {head: seg.trim(), ex: null, tail: ""});
+  const firstEx = parts.findIndex(q => q.ex);
+  if (firstEx === -1) return x;
+  let lead = parts.slice(0, firstEx).map(q => q.head).join(" · ");
+  const rest = parts.slice(firstEx);
+  /* 첫 예문 앞의 말: 뒤 예문에도 이름표가 있으면 마지막 ": " 뒤를 이름표로, 아니면 설명으로 */
+  const labelled = rest.slice(1).some(q => q.ex && q.head);
+  if (rest[0].head) {
+    const k = rest[0].head.lastIndexOf(": ");
+    if (labelled && k !== -1) { lead += (lead ? " · " : "") + rest[0].head.slice(0, k + 1); rest[0].head = rest[0].head.slice(k + 2); }
+    else if (!labelled) { lead += (lead ? " · " : "") + rest[0].head; rest[0].head = ""; }
+  }
+  /* 짧은 한국어 풀이(사실, 요구나 명령 …)는 예문 줄 끝에 */
+  const short = t => t && !t.includes("<em>") && t.length <= 16;
+  return lead + rest.map(q => q.ex
+    ? exLine(q.ex, q.head, short(q.tail) ? q.tail : "") + (q.tail && !short(q.tail) ? `<span class="exn">${q.tail}</span>` : "")
+    : `<span class="exn">${q.head}</span>`).join("");
+}
 function blocksHTML(src, entry){
-  return entry.blocks.map(b => `<div class="blk"><h4>${b.h}</h4><ul>${b.items.map(x => `<li>${x}</li>`).join("")}</ul>${citeLine(src, b.p)}</div>`).join("");
+  return entry.blocks.map(b => `<div class="blk"><h4>${b.h}</h4><ul>${b.items.map(x => `<li>${fmtItem(x)}</li>`).join("")}</ul>${citeLine(src, b.p)}</div>`).join("");
 }
 function ponsBoxes(id, zEntry, gEntry){
   let out = "";
   if (zEntry) out += `<div class="pons"><span class="pons-tag">PONS · Zeiten</span>${blocksHTML("Z", zEntry)}</div>`;
-  if (gEntry) out += `<details class="pons"><summary>PONS · Grammatik 표에서 더 보기</summary>${blocksHTML("G", gEntry)}</details>`;
+  if (gEntry && zEntry) out += `<details class="pons"><summary>PONS · Grammatik 표에서 더 보기</summary>${blocksHTML("G", gEntry)}</details>`;
+  else if (gEntry) out += `<div class="pons"><span class="pons-tag">PONS · Grammatik</span>${blocksHTML("G", gEntry)}</div>`;
   return out;
 }
+/* 이 사이트가 덧붙인 설명 (PONS 표에 없는 정리). 초록 상자와 구분해 회색 상자로 보여 준다. */
+const SITE = {
+  wuerde: {ko: "würde의 자리", de: "würde-Form", where: "접속법 Ⅱ · 미래 쪽 칸", blocks: [
+    {h: "접속법 Ⅱ에는 따로 만든 미래가 없음", items: [
+      "PONS 표는 접속법 Ⅱ를 현재(<em>Gegenwart</em>)와 과거(<em>Vergangenheit</em>) 둘로만 나눔. 미래 쪽 칸에는 <em>würde</em>형만 남음",
+      "미래1 칸 <em>er würde fragen</em>은 현재 칸에서 대신 쓰는 꼴(<em>würde</em> + 원형)과 같음. 그래서 지금 일과 앞으로의 일을 함께 나타냄: <em>Wenn ich Zeit hätte, würde ich morgen kommen.</em>",
+      "화법조동사와 <em>sein, haben</em>은 <em>würde</em>로 바꾸지 않고 자기 접속법 Ⅱ를 그대로 씀 (위 <em>können</em> 버튼에서 볼 수 있음): <em>Ich könnte morgen kommen.</em>"
+    ]},
+    {h: "미래2 칸 = würde + 완료 원형 (점선 동그라미)", items: [
+      "<em>würde</em> + 과거분사 + <em>haben</em>/<em>sein</em>: <em>er würde gefragt haben</em>, <em>er würde geblieben sein</em>. PONS 표에는 나오지 않는 꼴",
+      "뜻은 접속법 Ⅱ 과거와 같아서 보통은 그쪽으로 바꿔 씀: <em>er würde gefragt haben</em> → <em>er hätte gefragt</em>",
+      "간접화법에서 접속법 Ⅰ 미래완료가 직설법과 꼴이 같을 때(<em>sie werden … gefragt haben</em>) 대신 쓰기도 함: <em>Sie sagten, sie würden bis Freitag alle gefragt haben.</em>"
+    ]}
+  ]},
+  indirekt: {ko: "간접화법의 시제", de: "indirekte Rede", where: "접속법 Ⅰ · 남의 말 전하기", blocks: [
+    {h: "원래 말의 시제 → 접속법 Ⅰ", items: [
+      "접속법으로 전할 때 시간은 셋뿐: 현재 · 과거 · 미래. 주문장이 <em>sagt</em>든 <em>sagte</em>든 <em>hat gesagt</em>든 상관없이 원래 말의 시제로 고름",
+      "현재 → K I 현재: „Ich frage.“ → <em>Er sagt, er frage.</em>",
+      "과거 · 현재완료 · 과거완료 → K I 과거 하나로: „Ich fragte. / Ich habe gefragt. / Ich hatte gefragt.“ → <em>Er sagte, er habe gefragt.</em>",
+      "미래 → K I 미래: „Ich werde fragen.“ → <em>Er sagte, er werde fragen.</em>"
+    ]},
+    {h: "K I이 직설법과 같을 때", items: [
+      "K I 꼴이 직설법과 같으면(주로 <em>ich, wir, sie</em>) 같은 시간의 K II나 <em>würde</em> + 원형으로 바꿈: <em>Sie sagten, sie fragen</em> → <em>sie würden fragen</em> · <em>sie haben gefragt</em> → <em>sie hätten gefragt</em>",
+      "그래서 표의 접속법 Ⅱ 칸도 간접화법에 쓰임. 같은 시간 칸끼리 바꿔 쓰면 됨: K I 현재 ↔ K II 현재, K I 과거 ↔ K II 과거",
+      "말할 때는 직설법도 많이 씀: <em>Mirko hat gesagt, dass er heute nicht ins Kino geht.</em> (PONS 예문)"
+    ]}
+  ]}
+};
+const siteHTML = k => { const e = SITE[k];
+  return `<article class="topic"><h3>${e.ko}<span class="de">${e.de}</span></h3><p class="where">${e.where}</p><div class="site"><span class="site-tag">이 사이트가 덧붙인 정리</span>${e.blocks.map(b => `<div class="blk"><h4>${b.h}</h4><ul>${b.items.map(x => `<li>${fmtItem(x)}</li>`).join("")}</ul></div>`).join("")}</div></article>`; };
+const ruleTitle = (zk, gk) => { const ze = zk && PONS.Z.extra[zk], ge = gk && PONS.G.extra[gk]; return (ze || ge).title; };
 function topicHTML(id){
+  if (id.startsWith("S:")) return siteHTML(id.slice(2));
+  if (id.startsWith("R:")) { const k = id.slice(2), ze = PONS.Z.extra[k], ge = PONS.G.extra[k];
+    return `<article class="topic"><h3>${ruleTitle(ze && k, ge && k)}</h3><p class="where">칸 밖의 규칙</p>${ponsBoxes(k, ze, ge)}</article>`; }
   const m = meta(id);
-  return `<article class="topic"><h3>${m.ko}<span class="de">${m.de}</span></h3><p class="where">${m.where || ""}</p>${ponsBoxes(id, PONS.Z.by[id], PONS.G.by[id])}</article>`;
+  return `<article class="topic"><h3>${m.ko}<span class="de">${deName(m.de)}</span></h3><p class="where">${m.where || ""}</p>${ponsBoxes(id, PONS.Z.by[id], PONS.G.by[id])}</article>`;
 }
 
 function openCell(hash, user){
@@ -467,7 +621,8 @@ function openCell(hash, user){
   $("d-empty").hidden = true; $("d-main").hidden = false;
   $("d-where").textContent = c.info.where + (c.forms ? ` · ${verb}` : "");
   const isImp = c.info.hash.startsWith("imperativ");
-  $("d-form").innerHTML = !c.forms ? "" : isImp ? c.forms.slice(0, 3).join("") : c.forms.join('<span class="or">또는</span>');
+  const fm = (c.forms || []).filter(f => !/^※/.test(f)), fn = (c.forms || []).filter(f => /^※/.test(f));
+  $("d-form").innerHTML = !c.forms ? "" : isImp ? c.forms.slice(0, 3).join("") : fm.join('<span class="or">또는</span>') + fn.map(f => `<span class="d-note">${f}</span>`).join("");
   $("d-body").innerHTML = c.info.ids.map(topicHTML).join("");
   if (user) {
     try { history.replaceState(null, "", "#" + (verb === "fragen" ? "" : verb + "/") + hash); } catch (e) {}
@@ -485,16 +640,20 @@ $("copy").addEventListener("click", async () => {
 /* ---------- 칸 밖의 규칙 (접어 두기) ---------- */
 const RULES = [
   ["tense_overview","tense_overview"], ["modus_overview","modus_overview"],
-  ["stammformen",null], ["stem_view","stem_view"],
+  [null,"verb_basics"], ["stammformen",null], ["stem_view","stem_view"],
   ["P:partizip2","P:partizip2"], ["P:passiv_bekommen",null],
-  ["hilfsverben","hilfsverben"], ["modalverben","modalverben"],
-  ["praefixe","praefixe"], ["satzstellung","verbposition"]
+  ["hilfsverben","hilfsverben"], ["modalverben","modalverben"], [null,"reflexive"],
+  ["praefixe","praefixe"], ["satzstellung","verbposition"],
+  ["S:indirekt",null]
 ];
 $("rules").innerHTML = RULES.map(([zk, gk]) => {
+  if (zk && zk.startsWith("S:")) { const e = SITE[zk.slice(2)];
+    return `<details class="rule" id="rule-${zk.slice(2)}"><summary>${e.ko} <span class="de">${e.de}</span></summary><div>${siteHTML(zk.slice(2)).replace(/<h3>.*?<\/h3><p class="where">.*?<\/p>/, "")}</div></details>`; }
   const pick = (src, k) => !k ? null : k.startsWith("P:") ? PONS[src].by[k.slice(2)] : PONS[src].extra[k];
   const ze = pick("Z", zk), ge = pick("G", gk);
-  const title = zk.startsWith("P:") ? (m => `${m.ko} <span class="de">${m.de}</span>`)(meta(zk.slice(2))) : ze.title;
-  return `<details class="rule" id="rule-${zk.replace("P:", "")}"><summary>${title}</summary><div>${ponsBoxes(zk, ze, ge)}</div></details>`;
+  const key = zk || gk;
+  const title = key.startsWith("P:") ? (m => `${m.ko} <span class="de">${deName(m.de)}</span>`)(meta(key.slice(2))) : (ze || ge).title;
+  return `<details class="rule" id="rule-${key.replace("P:", "")}"><summary>${title}</summary><div>${ponsBoxes(key, ze, ge)}</div></details>`;
 }).join("");
 
 /* ---------- 동사 전환 · 주소 (#bleiben, #perfekt, #bleiben/k2-futur2 …) ---------- */
